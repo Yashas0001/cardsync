@@ -1,6 +1,7 @@
 # CardSync — Smarter Credit Card Spend & Reward Management
 
-**Download Android App (APK):** https://github.com/Yashas0001/cardsync/releases/latest
+- **Try Live Demo (No Install Needed):** https://yashas0001.github.io/cardsync/
+- **Download Android App (APK):** https://github.com/Yashas0001/cardsync/releases/latest
 
 ## Why CardSync?
 
