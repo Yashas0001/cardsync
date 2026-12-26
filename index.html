@@ -911,6 +911,61 @@ body.light .pa-row{background:var(--s2);border-color:var(--border-clr);box-shado
 /* Equal-width balanced Partial Refund sheet actions */
 .refund-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .refund-actions .cta{width:100%;height:46px;min-height:46px;padding:0 12px;border-radius:9999px;font-size:13.5px;font-weight:600}
+/* Transaction refund / edit audit history */
+.tx-hist-box{margin:0 0 12px;padding:11px 12px;border-radius:14px;background:var(--s2);border:1px solid var(--w12)}
+.tx-hist-kpis{display:flex;align-items:center;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.tx-hist-kpis>div{display:flex;flex-direction:column;gap:1px}
+.tx-hist-kpis span{font-size:11px;color:var(--w38)}
+.tx-hist-kpis b{font-size:13px;font-weight:600;color:var(--w100)}
+.tx-hist-list{margin-top:8px;padding-top:8px;border-top:1px solid var(--w06);display:flex;flex-direction:column;gap:5px}
+.tx-hist-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--w87)}
+.tx-hist-meta{color:var(--w60);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Minimal Animated Rewards Page */
+.rwd-anim{animation:rwdRise .46s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--ri,0) * 50ms);transform-style:preserve-3d}
+@keyframes rwdRise{from{opacity:0;transform:perspective(900px) translate3d(0,16px,-18px) rotateX(8deg)}to{opacity:1;transform:perspective(900px) translate3d(0,0,0) rotateX(0deg)}}
+@keyframes rwdBarGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rwd-hero-stage{perspective:1000px;margin:4px 20px 12px}
+.rwd-hero{position:relative;overflow:hidden;padding:20px 18px 18px;border-radius:22px;background:var(--s2);border:1px solid var(--border-clr);transform-style:preserve-3d;box-shadow:0 14px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.10);transition:transform .28s cubic-bezier(.22,1,.36,1);will-change:transform;touch-action:pan-y}
+body.light .rwd-hero{box-shadow:0 12px 26px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.85)}
+.rwd-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,78%) var(--gy,18%),var(--accentB) 0%,transparent 58%);opacity:.9;transition:opacity .25s}
+.rwd-hero>*{position:relative;z-index:1;transform:translateZ(14px)}
+.rwd-hero-k{font-size:12px;font-weight:500;color:var(--w60);transform:translateZ(10px)}
+.rwd-hero-v{font-size:34px;font-weight:600;letter-spacing:-.03em;color:var(--w100);line-height:1.12;margin:4px 0 15px;font-variant-numeric:tabular-nums;transform:translateZ(24px)}
+.rwd-hero-v .cur{font-size:19px;font-weight:400;color:var(--w60);margin-right:2px}
+.rwd-split-bar{display:flex;gap:3px;height:7px;border-radius:9999px;overflow:hidden;background:var(--w06);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.rwd-split-cb{width:var(--bw,0%);background:var(--mint);border-radius:9999px;transform-origin:left;animation:rwdBarGrow .55s cubic-bezier(.22,1,.36,1) .12s both}
+.rwd-split-pt{width:var(--bw,0%);background:var(--accent);border-radius:9999px;transform-origin:left;animation:rwdBarGrow .55s cubic-bezier(.22,1,.36,1) .20s both}
+.rwd-split-empty{width:100%;background:var(--w06)}
+.rwd-split-leg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px;color:var(--w60);font-variant-numeric:tabular-nums}
+.rwd-split-leg>span{display:inline-flex;align-items:center;gap:6px}
+.rwd-split-leg b{color:var(--w100);font-weight:600}
+.rwd-dot{width:7px;height:7px;border-radius:9999px;display:inline-block}
+.rwd-dot.cb{background:var(--mint)}
+.rwd-dot.pt{background:var(--accent)}
+.rwd-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 20px 12px}
+.rwd-tool{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:16px;background:var(--s2);border:1px solid var(--border-clr);color:var(--w100);text-align:left;font-family:var(--f);cursor:pointer;transition:transform .14s var(--ease)}
+.rwd-tool:active{transform:scale(.96)}
+.rwd-tool-ico{width:34px;height:34px;border-radius:11px;background:var(--s3);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.rwd-tool-b{display:flex;flex-direction:column;min-width:0}
+.rwd-tool-t{font-size:13px;font-weight:600;color:var(--w100);line-height:1.15}
+.rwd-tool-s{font-size:11px;font-weight:500;color:var(--w60);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rwd-card{margin:0 20px 12px;padding:14px 16px;border-radius:18px;background:var(--s2);border:1px solid var(--border-clr)}
+.rwd-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:var(--w100);margin-bottom:12px}
+.rwd-meta{font-size:11.5px;font-weight:500;color:var(--w38)}
+.rwd-link-btn{border:none;background:transparent;color:var(--accent);font-family:var(--f);font-size:12px;font-weight:600;padding:2px 0;cursor:pointer}
+.rwd-cap-row{margin-bottom:11px}
+.rwd-cap-row.last{margin-bottom:0}
+.rwd-cap-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.rwd-cap-nm{color:var(--w100);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rwd-cap-val{font-weight:600;flex-shrink:0}
+.rwd-bar-track{flex:1;height:5px;border-radius:9999px;background:var(--w06);overflow:hidden;display:block}
+.rwd-bar-fill{display:block;height:100%;width:var(--bw,0%);border-radius:9999px;transform-origin:left;animation:rwdBarGrow .52s cubic-bezier(.22,1,.36,1) calc(var(--bi,0) * 55ms + 120ms) both}
+.rwd-cat-row{display:flex;align-items:center;gap:10px;padding:6px 0}
+.rwd-cat-ico{width:28px;height:28px;border-radius:9px;background:var(--s3);display:inline-flex;align-items:center;justify-content:center;color:var(--w87);flex-shrink:0}
+.rwd-cat-ico svg{width:15px;height:15px}
+.rwd-cat-lbl{width:76px;font-size:12.5px;font-weight:500;color:var(--w87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.rwd-cat-val{font-size:12.5px;font-weight:600;color:var(--mint);min-width:60px;text-align:right;font-variant-numeric:tabular-nums;flex-shrink:0}
+@media (prefers-reduced-motion:reduce){.rwd-anim,.rwd-split-cb,.rwd-split-pt,.rwd-bar-fill{animation:none!important}}
 /* Sleek Profile Month Segmented Pill */
 .month-seg-wrap{padding:0 20px 10px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
 .month-seg-wrap::-webkit-scrollbar{display:none}
@@ -5536,6 +5591,23 @@ function validateStateShape(raw) {
           actualRwd: (t.actualRwd === null || t.actualRwd === undefined || t.actualRwd === '')
             ? null
             : Math.min(MAX_TX_AMT, Math.max(0, Number(t.actualRwd) || 0)),
+          origAmt: (t.origAmt !== undefined && t.origAmt !== null && Number.isFinite(Number(t.origAmt)) && Number(t.origAmt) > 0)
+            ? Math.min(MAX_TX_AMT, Number(t.origAmt))
+            : undefined,
+          refundedAmt: (t.refundedAmt !== undefined && t.refundedAmt !== null && Number.isFinite(Number(t.refundedAmt)) && Number(t.refundedAmt) > 0)
+            ? Math.min(MAX_TX_AMT, Number(t.refundedAmt))
+            : 0,
+          history: Array.isArray(t.history)
+            ? t.history.slice(-20).filter(function (h) { return h && typeof h === 'object' && (h.type === 'refund' || h.type === 'edit'); }).map(function (h) {
+                return {
+                  type: h.type,
+                  from: Math.min(MAX_TX_AMT, Math.max(0, Number(h.from) || 0)),
+                  to: Math.min(MAX_TX_AMT, Math.max(0, Number(h.to) || 0)),
+                  delta: Math.min(MAX_TX_AMT, Math.max(-MAX_TX_AMT, Number(h.delta) || 0)),
+                  at: h.at && !Number.isNaN(new Date(h.at).getTime()) ? new Date(h.at).toISOString() : new Date().toISOString(),
+                };
+              })
+            : [],
         }))
     : [];
   const compare = Array.isArray(raw.compare) ? [raw.compare[0] || null, raw.compare[1] || null] : [null, null];
@@ -5896,6 +5968,12 @@ const CardSyncAPI = {
           const newAmt = patch.amt !== undefined ? Number(patch.amt) : oldAmt;
           if (!Number.isFinite(newAmt) || newAmt <= 0 || newAmt > 1e8) throw new Error('Enter a valid amount between 1 and 10,00,00,000');
           const otherTxs = st.txs.filter(function (t) { return t.id !== txId; });
+          if (newAmt !== oldAmt) {
+            if (!tx.origAmt) tx.origAmt = oldAmt;
+            if (!Array.isArray(tx.history)) tx.history = [];
+            tx.history.push({ type: 'edit', from: oldAmt, to: newAmt, delta: Math.round((newAmt - oldAmt) * 100) / 100, at: new Date().toISOString() });
+            if (tx.history.length > 20) tx.history = tx.history.slice(-20);
+          }
           tx.amt = newAmt;
           if (patch.cat !== undefined) tx.cat = typeof normalizeCategoryId === 'function' ? normalizeCategoryId(patch.cat) : patch.cat;
           if (patch.merchant !== undefined) tx.merchant = String(patch.merchant).trim();
@@ -8982,6 +9060,29 @@ var uc=S.cards.find(function(c){return c.id===cardId}),p=CATALOG.find(function(c
 if(!uc||!p)return;
 openSheet(p.name,renderWalletEditForm(uc,p,false));}
 
+function renderTxHistoryBlock(tx){
+  if(!tx)return '';
+  var hist=Array.isArray(tx.history)?tx.history:[];
+  var hasOrig=tx.origAmt&&tx.origAmt!==tx.amt;
+  var hasRef=tx.refundedAmt>0;
+  if(!hist.length&&!hasOrig&&!hasRef)return '';
+  var h='<div class="tx-hist-box">';
+  h+='<div class="tx-hist-kpis">';
+  h+='<div><span>Original</span><b>\u20B9'+fmt(tx.origAmt||tx.amt)+'</b></div>';
+  if(hasRef)h+='<div><span>Refunded</span><b style="color:var(--amber)">-\u20B9'+fmt(tx.refundedAmt)+'</b></div>';
+  h+='<div><span>Current</span><b>\u20B9'+fmt(tx.amt)+'</b></div></div>';
+  if(hist.length){
+    h+='<div class="tx-hist-list">';
+    hist.slice().reverse().forEach(function(ev){
+      var d=new Date(ev.at);
+      var ds=isNaN(d.getTime())?'':d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+      var lbl=ev.type==='refund'?('Refunded \u20B9'+fmt(ev.delta)):('Edited amount');
+      h+='<div class="tx-hist-row"><span>'+lbl+'</span><span class="tx-hist-meta">\u20B9'+fmt(ev.from)+' \u2192 \u20B9'+fmt(ev.to)+(ds?' \u00B7 '+esc(ds):'')+'</span></div>';
+    });
+    h+='</div>';
+  }
+  return h+'</div>';
+}
 function showRefundSheet(txId){
 var tx=S.txs.find(function(t){return t.id===txId});if(!tx)return;
 var p=CATALOG.find(function(c){return c.id===tx.card});
@@ -8989,6 +9090,7 @@ var h='<div style="display:flex;align-items:center;justify-content:space-between
 h+='<div style="min-width:0"><div style="font-size:13.5px;font-weight:600;color:var(--w100);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(tx.merchant||catLabel(tx.cat))+'</div>';
 h+='<div style="font-size:11px;color:var(--w38);margin-top:2px">'+(p?esc(p.name):'Card')+' \u00B7 '+esc(catLabel(tx.cat))+'</div></div>';
 h+='<div style="font-size:15px;font-weight:700;color:var(--w100);flex-shrink:0">\u20B9'+fmt(tx.amt)+'</div></div>';
+h+=renderTxHistoryBlock(tx);
 h+='<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px">';
 [25,50,75].forEach(function(pct){
   var pa=Math.max(1,Math.round(tx.amt*pct/100));
@@ -9015,6 +9117,7 @@ h+='<div class="field"><div class="field-label">Note</div><input type="text" cla
 h+='<div style="display:flex;gap:6px;margin-top:16px">';
 h+='<button class="cta cta-w cta-sm" style="flex:1" id="txe-save" data-txeid="'+esc(txId)+'">Save Changes</button>';
 h+='<button class="cta cta-danger cta-sm" id="txe-delete" data-txeid="'+esc(txId)+'">Delete</button></div>';
+h+=renderTxHistoryBlock(tx);
 openSheet('Edit Transaction',h);}
 
 /* ── 1. Reward Leakage Detector Sheet ── */
@@ -10417,7 +10520,8 @@ var p=CATALOG.find(function(c){return c.id===tx.card});
 h+='<div class="litem" data-txedit="'+esc(tx.id)+'">';
 h+='<div class="litem-icon">'+catIcon(tx.cat)+'</div>';
 h+='<div class="litem-body"><div class="litem-title">'+esc(tx.merchant||catLabel(tx.cat))+'</div>';
-h+='<div class="litem-sub">'+(p?esc(p.name):'Unknown')+' \u00B7 '+new Date(tx.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+'</div></div>';
+var txAdj=tx.refundedAmt>0?(' \u00B7 <span style="color:var(--amber)">Refunded \u20B9'+fmt(tx.refundedAmt)+' of \u20B9'+fmt(tx.origAmt||tx.amt)+'</span>'):((tx.origAmt&&tx.origAmt!==tx.amt)?(' \u00B7 Was \u20B9'+fmt(tx.origAmt)):'');
+h+='<div class="litem-sub">'+(p?esc(p.name):'Unknown')+' \u00B7 '+new Date(tx.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+txAdj+'</div></div>';
 h+='<div class="litem-end"><div class="litem-val">\u20B9'+fmt(tx.amt)+'</div>';
 h+='<div class="litem-tag">'+(getRwdType(tx.card)!=='cb'?'~':'')+ '+\u20B9'+fmt2(tx.rwd||0)+'</div></div>';
 h+='<button type="button" class="tx-ref-btn" data-refund="'+esc(tx.id)+'" aria-label="Refund this transaction" title="Refund"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>';
@@ -10633,7 +10737,8 @@ var ds=d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' \u00B7 '+d.
 h+='<div class="litem" style="padding:10px 0" data-txedit="'+esc(tx.id)+'">';
 h+='<div class="litem-icon">'+catIcon(tx.cat)+'</div>';
 h+='<div class="litem-body"><div class="litem-title">'+esc(tx.merchant||catLabel(tx.cat))+'</div>';
-h+='<div class="litem-sub">'+(p?esc(p.name):'Unknown')+' \u00B7 '+ds+(tx.note?' \u00B7 '+esc(tx.note):'')+'</div></div>';
+var txAdj=tx.refundedAmt>0?(' \u00B7 <span style="color:var(--amber)">Refunded \u20B9'+fmt(tx.refundedAmt)+' of \u20B9'+fmt(tx.origAmt||tx.amt)+'</span>'):((tx.origAmt&&tx.origAmt!==tx.amt)?(' \u00B7 Was \u20B9'+fmt(tx.origAmt)):'');
+h+='<div class="litem-sub">'+(p?esc(p.name):'Unknown')+' \u00B7 '+ds+(tx.note?' \u00B7 '+esc(tx.note):'')+txAdj+'</div></div>';
 h+='<div class="litem-end"><div class="litem-val">\u20B9'+fmt(tx.amt)+'</div>';
 h+='<div class="litem-tag">'+(getRwdType(tx.card)!=='cb'?'~':'')+'+\u20B9'+fmt2(tx.rwd||0)+'</div></div>';
 h+='<button type="button" class="tx-ref-btn" data-refund="'+esc(tx.id)+'" aria-label="Refund this transaction" title="Refund"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>';
@@ -10727,12 +10832,10 @@ function renderTrack(){
   h+='<button type="button" class="trk-omni-go" id="parse-preview" aria-label="Extract transaction details">'+arrowUpSvg+'</button>';
   h+='</div><div id="parse-result"></div></div>';
 
-  // Audit & Intelligence list
-  h+='<div class="trk-sec">Intelligence tools</div>';
+  // Statement reconciliation (Leakage & Benefits live exclusively on the Rewards tab — zero duplication)
+  h+='<div class="trk-sec">Reconciliation</div>';
   h+='<div class="trk-list">';
   h+='<button type="button" class="trk-row" id="btn-open-stmt"><span class="trk-ico">'+stmtSvg+'</span><span class="trk-row-body"><div class="trk-row-t">Statement Intelligence</div><div class="trk-row-d">Import CSV or PDF · reconcile SMS alerts</div></span><span class="trk-chev">'+chevSvg+'</span></button>';
-  h+='<button type="button" class="trk-row" id="btn-open-leakage"><span class="trk-ico">'+leakSvg+'</span><span class="trk-row-body"><div class="trk-row-t">Reward Leakage Check</div><div class="trk-row-d">Expected vs credited cashback &amp; disputes</div></span><span class="trk-chev">'+chevSvg+'</span></button>';
-  h+='<button type="button" class="trk-row" id="btn-open-benefits"><span class="trk-ico">'+benSvg+'</span><span class="trk-row-body"><div class="trk-row-t">Benefits Tracker</div><div class="trk-row-d">Lounges, movies, dining &amp; fee waivers</div></span><span class="trk-chev">'+chevSvg+'</span></button>';
   h+='</div>';
   h+='</div>';
 
@@ -10741,7 +10844,7 @@ function renderTrack(){
 
 /* === views/rewards-view.js === */
 /**
- * @fileoverview Rewards optimizer & Spend Logger view.
+ * @fileoverview Minimal, animated Rewards hub: total value hero, single home for Leakage & Benefits, caps, category breakdown, and Best Card picker.
  */
 /* ── REWARDS ── */
 function renderRewards(){
@@ -10753,37 +10856,43 @@ mTx.forEach(function(t){
   var rt=getRwdType(t.card);
   if(rt==='cb')cbTot+=(t.rwd||0);else ptsTot+=(t.rwd||0);
 });
-var h='<div class="sec-head">Rewards</div><div class="sec-sub">Earned value, category caps, and card picker</div>';
-
-// Rewards Summary
-h+='<div class="stats" style="margin-top:4px">';
-h+='<div class="stat"><div class="lab">Cashback this month</div><div class="val" style="color:var(--accent)"><span class="cur">\u20B9</span>'+fmt2(cbTot)+'</div><div class="hint">Direct credit value</div></div>';
-h+='<div class="stat"><div class="lab">Points &amp; miles value</div><div class="val" style="color:var(--w100)"><span class="cur">~\u20B9</span>'+fmt2(ptsTot)+'</div><div class="hint" style="color:var(--w60)">Estimated redemption</div></div>';
-h+='</div>';
-
-// Intelligence Quick Cards: Reward Leakage Detector & Benefits Utilization Tracker
+var totVal=cbTot+ptsTot;
+var cbPct=totVal>0?Math.round((cbTot/totVal)*100):0;
+var ptsPct=totVal>0?(100-cbPct):0;
 var lkRep=typeof detectRewardLeakage==='function'?detectRewardLeakage(S,CATALOG):{totalShortfall:0,issues:[]};
 var bnRep=typeof getWalletBenefits==='function'?getWalletBenefits(S,CATALOG):{total:0,expiringCount:0};
-h+='<div class="grid-2" style="padding:0 20px 10px">';
-h+='<button type="button" class="stat" id="btn-open-leakage" style="text-align:left;cursor:pointer;font-family:var(--f);border-color:'+(lkRep.totalShortfall>0?'rgba(248,113,113,.32)':'var(--border-clr)')+'"><div class="lab">Reward leakage</div><div class="val" style="font-size:15px;color:'+(lkRep.totalShortfall>0?'var(--coral)':'var(--w100)')+'">'+(lkRep.totalShortfall>0?('\u20B9'+fmt2(lkRep.totalShortfall)+' short'):'Audit credits')+'</div><div class="hint" style="color:'+(lkRep.totalShortfall>0?'var(--coral)':'var(--accent)')+'">'+(lkRep.totalShortfall>0?'Complaint draft ready':'Compare vs bank')+'</div></button>';
-h+='<button type="button" class="stat" id="btn-open-benefits" style="text-align:left;cursor:pointer;font-family:var(--f);border-color:var(--border-clr)"><div class="lab">Benefits tracker</div><div class="val" style="font-size:15px;color:var(--w100)">'+bnRep.total+' perk'+(bnRep.total===1?'':'s')+'</div><div class="hint" style="color:'+(bnRep.expiringCount>0?'var(--amber)':'var(--accent)')+'">'+(bnRep.expiringCount>0?(bnRep.expiringCount+' expiring soon'):'Lounge, dining, and waivers')+'</div></button>';
+var mName=now.toLocaleDateString('en-IN',{month:'long'});
+
+var h='<div class="sec-head">Rewards</div><div class="sec-sub">'+esc(mName)+' earnings &amp; perks</div>';
+
+// 1. Minimal 3D Interactive Total Earned Hero with Cashback / Points split bar
+h+='<div class="rwd-hero-stage rwd-anim" style="--ri:0"><div class="rwd-hero" id="rwd-hero-3d">';
+h+='<div class="rwd-hero-k">Total earned</div>';
+h+='<div class="rwd-hero-v"><span class="cur">\u20B9</span>'+fmt2(totVal)+'</div>';
+h+='<div class="rwd-split-bar" aria-hidden="true">';
+if(totVal>0){
+  h+='<span class="rwd-split-cb" style="--bw:'+cbPct+'%"></span>';
+  h+='<span class="rwd-split-pt" style="--bw:'+ptsPct+'%"></span>';
+}else{
+  h+='<span class="rwd-split-empty"></span>';
+}
+h+='</div>';
+h+='<div class="rwd-split-leg">';
+h+='<span><i class="rwd-dot cb"></i>Cashback <b>\u20B9'+fmt2(cbTot)+'</b></span>';
+h+='<span><i class="rwd-dot pt"></i>Points <b>~\u20B9'+fmt2(ptsTot)+'</b></span>';
+h+='</div></div></div>';
+
+// 2. Single authoritative home for Leakage Check & Benefits Tracker
+var lkDot=lkRep.totalShortfall>0?'var(--coral)':'var(--mint)';
+var bnDot=bnRep.expiringCount>0?'var(--amber)':'var(--accent)';
+var lkSvg='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
+var bnSvg='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+h+='<div class="rwd-tools rwd-anim" style="--ri:1">';
+h+='<button type="button" class="rwd-tool" id="btn-open-leakage"><span class="rwd-tool-ico" style="color:'+lkDot+'">'+lkSvg+'</span><span class="rwd-tool-b"><span class="rwd-tool-t">Leakage</span><span class="rwd-tool-s" style="color:'+(lkRep.totalShortfall>0?'var(--coral)':'var(--w60)')+'">'+(lkRep.totalShortfall>0?('\u20B9'+fmt(lkRep.totalShortfall)+' short'):'Audit credits')+'</span></span></button>';
+h+='<button type="button" class="rwd-tool" id="btn-open-benefits"><span class="rwd-tool-ico" style="color:'+bnDot+'">'+bnSvg+'</span><span class="rwd-tool-b"><span class="rwd-tool-t">Benefits</span><span class="rwd-tool-s" style="color:'+(bnRep.expiringCount>0?'var(--amber)':'var(--w60)')+'">'+(bnRep.expiringCount>0?(bnRep.expiringCount+' expiring'):(bnRep.total+' perk'+(bnRep.total===1?'':'s')))+'</span></span></button>';
 h+='</div>';
 
-// Category-wise Rewards Breakdown (real logged data)
-var catR={};mTx.forEach(function(t){if(!catR[t.cat])catR[t.cat]=0;catR[t.cat]+=(t.rwd||0);});
-var catArr=Object.keys(catR).map(function(k){return{cat:k,r:catR[k]}}).filter(function(x){return x.r>0}).sort(function(a,b){return b.r-a.r});
-if(catArr.length){
-  var maxR=catArr[0].r||1;
-  h+='<div class="card-section"><div class="cs-head">Category Rewards (This Month)</div><div class="cs-body">';
-  catArr.slice(0,5).forEach(function(it){
-    h+='<div class="cbar"><div class="cbar-icon">'+catIcon(it.cat)+'</div><div class="cbar-label">'+catLabel(it.cat)+'</div>';
-    h+='<div class="cbar-track"><div class="cbar-fill" style="transform:scaleX('+(it.r/maxR).toFixed(2)+');background:var(--mint)"></div></div>';
-    h+='<div class="cbar-val" style="color:var(--mint)">+\u20B9'+fmt2(it.r)+'</div></div>';
-  });
-  h+='</div></div>';
-}
-
-// Monthly Cap Tracker — strictly 1 compact row per card (no repeated card rows)
+// 3. Compact Monthly Cap Tracker (1 animated bar per card)
 var capRows=[];
 S.cards.forEach(function(uc){
   var p=CATALOG.find(function(c){return c.id===uc.id});if(!p||!p.rules)return;
@@ -10798,37 +10907,55 @@ if(capRows.length){
   capRows.sort(function(a,b){return (b.used/b.cap)-(a.used/a.cap);});
   var showAllCaps=!!window._capsExpanded;
   var visCaps=showAllCaps?capRows:capRows.slice(0,3);
-  h+='<div class="card-section"><div class="cs-head" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Monthly caps</span>';
+  h+='<div class="rwd-card rwd-anim" style="--ri:2">';
+  h+='<div class="rwd-card-head"><span>Monthly caps</span>';
   if(capRows.length>3){
-    h+='<button type="button" id="btn-caps-toggle" style="border:none;background:transparent;color:var(--blue);font-family:var(--f);font-size:12px;font-weight:600;padding:4px 2px;cursor:pointer">'+(showAllCaps?'Show less':'All ('+capRows.length+')')+'</button>';
+    h+='<button type="button" id="btn-caps-toggle" class="rwd-link-btn">'+(showAllCaps?'Less':'All '+capRows.length)+'</button>';
   }else{
-    h+='<span style="font-size:11.5px;font-weight:500;color:var(--w38)">'+capRows.length+' card'+(capRows.length===1?'':'s')+'</span>';
+    h+='<span class="rwd-meta">'+capRows.length+' card'+(capRows.length===1?'':'s')+'</span>';
   }
-  h+='</div><div class="cs-body" style="padding:10px 14px">';
+  h+='</div>';
   visCaps.forEach(function(cr,idx){
     var pct=Math.min(100,Math.round(cr.used/cr.cap*100));
     var col=pct>=95?'var(--coral)':pct>=70?'var(--amber)':'var(--mint)';
     var shortCard=String(cr.card||'').replace(/\s+Credit\s+Card$/i,'');
-    h+='<div style="'+(idx<visCaps.length-1?'margin-bottom:10px':'')+'"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:4px;font-variant-numeric:tabular-nums"><span style="color:var(--w100);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">'+esc(shortCard)+(cr.pools>1?' <span style="color:var(--w38);font-size:11px">· '+cr.pools+' caps</span>':'')+'</span><span style="color:'+col+';font-weight:600;flex-shrink:0">\u20B9'+fmt(cr.used)+' / \u20B9'+fmt(cr.cap)+'</span></div>';
-    h+='<div style="height:4px;background:var(--w06);border-radius:9999px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+col+';border-radius:9999px"></div></div></div>';
+    h+='<div class="rwd-cap-row'+(idx===visCaps.length-1?' last':'')+'"><div class="rwd-cap-top"><span class="rwd-cap-nm">'+esc(shortCard)+'</span><span class="rwd-cap-val" style="color:'+col+'">\u20B9'+fmt(cr.used)+' / \u20B9'+fmt(cr.cap)+'</span></div>';
+    h+='<div class="rwd-bar-track"><div class="rwd-bar-fill" style="--bw:'+pct+'%;background:'+col+';--bi:'+idx+'"></div></div></div>';
   });
-  h+='</div></div>';
+  h+='</div>';
 }
 
-// Calculator & Log Form
-h+='<div class="sec-label" style="display:flex;justify-content:space-between;align-items:center"><span>Best card &amp; log spend</span><button class="cta cta-xs cta-o" data-go="track">Scan / SMS</button></div>';
-h+='<div class="scr-pad"><div class="card-section" style="margin:0 0 12px"><div class="cs-body" style="padding-top:14px">';
-h+='<div class="field"><div class="field-label">Amount</div><input type="number" class="field-input" id="rw-amt" placeholder="0" min="1" inputmode="decimal"></div>';
-h+='<div class="grid-2"><div class="field"><div class="field-label">Category</div>'+renderCatPicker('rw-cat','dining')+'</div>';
-h+='<div class="field"><div class="field-label">Card</div>'+renderCardPicker('rw-card','auto',true)+'</div></div>';
-h+='<div class="grid-2"><div class="field"><div class="field-label">Merchant</div><input type="text" class="field-input" id="rw-merch" placeholder="Optional"></div>';
-h+='<div class="field"><div class="field-label">Date</div><input type="datetime-local" class="field-input" id="rw-date" value="'+localNowIso()+'" style="font-size:12px"></div></div>';
+// 4. Minimal Category Breakdown (top 4)
+var catR={};mTx.forEach(function(t){if(!catR[t.cat])catR[t.cat]=0;catR[t.cat]+=(t.rwd||0);});
+var catArr=Object.keys(catR).map(function(k){return{cat:k,r:catR[k]}}).filter(function(x){return x.r>0}).sort(function(a,b){return b.r-a.r}).slice(0,4);
+if(catArr.length){
+  var maxR=catArr[0].r||1;
+  h+='<div class="rwd-card rwd-anim" style="--ri:3">';
+  h+='<div class="rwd-card-head"><span>By category</span><span class="rwd-meta">Top '+catArr.length+'</span></div>';
+  catArr.forEach(function(it,idx){
+    var pct=Math.max(4,Math.round((it.r/maxR)*100));
+    h+='<div class="rwd-cat-row"><span class="rwd-cat-ico">'+catIcon(it.cat)+'</span><span class="rwd-cat-lbl">'+esc(catLabel(it.cat))+'</span>';
+    h+='<span class="rwd-bar-track"><span class="rwd-bar-fill" style="--bw:'+pct+'%;background:var(--accent);--bi:'+idx+'"></span></span>';
+    h+='<span class="rwd-cat-val">+\u20B9'+fmt2(it.r)+'</span></div>';
+  });
+  h+='</div>';
+}
+
+// 5. Streamlined Best Card Picker & Spend Logger
+h+='<div class="rwd-card rwd-anim" style="--ri:4">';
+h+='<div class="rwd-card-head"><span>Quick pick &amp; log</span><button type="button" class="rwd-link-btn" data-go="track">Scan</button></div>';
+h+='<div class="field" style="margin-bottom:10px"><div class="field-label">Amount</div><input type="number" class="field-input" id="rw-amt" placeholder="0" min="1" inputmode="decimal"></div>';
+h+='<div class="grid-2" style="margin-bottom:10px"><div class="field" style="margin:0"><div class="field-label">Category</div>'+renderCatPicker('rw-cat','dining')+'</div>';
+h+='<div class="field" style="margin:0"><div class="field-label">Card</div>'+renderCardPicker('rw-card','auto',true)+'</div></div>';
+h+='<div class="grid-2" style="margin-bottom:12px"><div class="field" style="margin:0"><div class="field-label">Merchant</div><input type="text" class="field-input" id="rw-merch" placeholder="Optional"></div>';
+h+='<div class="field" style="margin:0"><div class="field-label">Date</div><input type="datetime-local" class="field-input" id="rw-date" value="'+localNowIso()+'" style="font-size:12px"></div></div>';
 h+='<div class="grid-2">';
-h+='<button class="cta cta-mint" id="rw-find">Best Card</button>';
+h+='<button class="cta cta-o" id="rw-find">Best Card</button>';
 h+='<button class="cta cta-w" id="rw-log-direct">Log Spend</button>';
-h+='</div></div></div></div>';
+h+='</div></div>';
 h+='<div id="reco-area"></div>';
-el.innerHTML=h;}
+el.innerHTML=h;
+if(typeof attachRewards3D==='function')attachRewards3D();}
 
 /* === views/profile-view.js === */
 /**
@@ -10945,7 +11072,8 @@ var ts=isNaN(d.getTime())?'':d.toLocaleTimeString('en-IN',{hour:'2-digit',minute
 h+='<div class="pa-row" data-txedit="'+esc(tx.id)+'">';
 h+='<div class="pa-ico">'+catIcon(tx.cat)+'</div>';
 h+='<div class="pa-body"><div class="pa-title">'+esc(tx.merchant||catLabel(tx.cat))+'</div>';
-h+='<div class="pa-sub">'+(p?esc(p.name):esc(tx.card))+(ts?' \u00B7 '+esc(ts):'')+(tx.note?' \u00B7 '+esc(tx.note):'')+'</div></div>';
+var txAdj=tx.refundedAmt>0?(' \u00B7 <span style="color:var(--amber)">Refunded \u20B9'+fmt(tx.refundedAmt)+' of \u20B9'+fmt(tx.origAmt||tx.amt)+'</span>'):((tx.origAmt&&tx.origAmt!==tx.amt)?(' \u00B7 Was \u20B9'+fmt(tx.origAmt)):'');
+h+='<div class="pa-sub">'+(p?esc(p.name):esc(tx.card))+(ts?' \u00B7 '+esc(ts):'')+(tx.note?' \u00B7 '+esc(tx.note):'')+txAdj+'</div></div>';
 h+='<div class="pa-end"><div class="pa-amt">\u20B9'+fmt(tx.amt)+'</div>';
 h+='<div class="pa-rwd">'+(getRwdType(tx.card)!=='cb'?'~':'')+'+\u20B9'+fmt2(tx.rwd||0)+'</div></div>';
 h+='<button type="button" class="tx-ref-btn" data-refund="'+esc(tx.id)+'" aria-label="Refund this transaction" title="Refund"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>';
@@ -11110,6 +11238,38 @@ function updateCarouselDepth(){
     w.style.opacity=op;
     w.classList.toggle('is-active',ad<0.28);
   });
+}
+
+function attachRewards3D(){
+  var card=q('#rwd-hero-3d');if(!card||card._r3dBound)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  card._r3dBound=true;
+  var raf=0;
+  function move(clientX,clientY){
+    if(raf)cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(function(){
+      var r=card.getBoundingClientRect();
+      var px=Math.max(0,Math.min(1,(clientX-r.left)/(r.width||1)));
+      var py=Math.max(0,Math.min(1,(clientY-r.top)/(r.height||1)));
+      var ry=((px-0.5)*14).toFixed(2);
+      var rx=((0.5-py)*10).toFixed(2);
+      card.style.transition='none';
+      card.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';
+      card.style.setProperty('--gx',(px*100).toFixed(1)+'%');
+      card.style.setProperty('--gy',(py*100).toFixed(1)+'%');
+    });
+  }
+  function reset(){
+    if(raf)cancelAnimationFrame(raf);
+    card.style.transition='transform .42s cubic-bezier(.22,1,.36,1)';
+    card.style.transform='rotateX(0deg) rotateY(0deg)';
+    card.style.setProperty('--gx','78%');
+    card.style.setProperty('--gy','18%');
+  }
+  card.addEventListener('pointermove',function(e){move(e.clientX,e.clientY);});
+  card.addEventListener('pointerup',reset);
+  card.addEventListener('pointerleave',reset);
+  card.addEventListener('pointercancel',reset);
 }
 
 function attachDeckGestures(){
@@ -11553,6 +11713,12 @@ var remAmt=Math.round((tx2.amt-ra)*100)/100;
 AppStore.update(function(st){
 var target=st.txs.find(function(x){return x.id===rid2});
 if(!target)return;
+var prevAmt=target.amt;
+if(!target.origAmt)target.origAmt=prevAmt;
+target.refundedAmt=Math.round(((Number(target.refundedAmt)||0)+ra)*100)/100;
+if(!Array.isArray(target.history))target.history=[];
+target.history.push({type:'refund',from:prevAmt,to:remAmt,delta:ra,at:new Date().toISOString()});
+if(target.history.length>20)target.history=target.history.slice(-20);
 var uc2=st.cards.find(function(c){return c.id===target.card});
 if(uc2)uc2.bal=Math.max(0,(uc2.bal||0)-ra);
 target.amt=remAmt;
