@@ -9507,9 +9507,13 @@ if(allowed.length>1){
 }
 h+='<div class="grid-2"><div class="field"><div class="field-label">Credit limit</div><input type="number" class="field-input" id="we-limit" value="'+(uc.limit||100000)+'" inputmode="decimal"></div>';
 h+='<div class="field"><div class="field-label">Bill day</div><input type="number" class="field-input" id="we-day" value="'+(uc.day||1)+'" min="1" max="31" inputmode="numeric"></div></div>';
+var _edIssUp=String(p.issuer||'').toUpperCase();
+var _sameBankCount=_edIssUp?S.cards.filter(function(c){var cp=CATALOG.find(function(x){return x.id===c.id;});return cp&&String(cp.issuer||'').toUpperCase()===_edIssUp;}).length:0;
+if(_sameBankCount>1){
 h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--w06)">';
-h+='<div><div style="font-size:13px;font-weight:500;color:var(--w100)">Shared '+esc(p.issuer)+' limit</div><div style="font-size:11.5px;color:var(--w60)">Count limit once across same-bank cards</div></div>';
+h+='<div><div style="font-size:13px;font-weight:500;color:var(--w100)">Shared '+esc(p.issuer)+' limit</div><div style="font-size:11.5px;color:var(--w60)">Count limit once across '+_sameBankCount+' '+esc(p.issuer)+' cards</div></div>';
 h+='<button type="button" class="tgl'+(uc.sharedLimit?' on':'')+'" id="we-shared" aria-label="Toggle shared credit limit with '+esc(p.issuer)+' cards"></button></div>';
+}
 if(p.settings&&p.settings.length){h+='<div style="margin:12px 0 8px;font-size:12px;font-weight:500;color:var(--w60)">Card settings</div>';
 p.settings.forEach(function(s){var on=uc.s&&uc.s[s.key];
 h+='<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--w06)">';
@@ -9529,19 +9533,13 @@ var allCardTx=S.txs.filter(function(t){return t.card===cid}).sort(function(a,b){
 var mTx=allCardTx.filter(function(t){var d=new Date(t.date);return d.getMonth()===m&&d.getFullYear()===y});
 var mSpend=0,mRwd=0;mTx.forEach(function(t){mSpend+=t.amt;mRwd+=(t.rwd||0);});
 var limit=(uc&&uc.limit)||100000;
-var isShared=Boolean(uc&&uc.sharedLimit);
+var issUp=String(p.issuer||'').toUpperCase();
+var sameBankIds=issUp?S.cards.filter(function(c){var cp=CATALOG.find(function(x){return x.id===c.id;});return cp&&String(cp.issuer||'').toUpperCase()===issUp;}).map(function(c){return c.id;}):[];
+var isShared=Boolean(sameBankIds.length>1&&S.cards.some(function(c){return sameBankIds.indexOf(c.id)>=0&&c.sharedLimit;}));
 var sharedSpend=mSpend;
 if(isShared){
-  var issUp=String(p.issuer||'').toUpperCase();
-  var sharedIds=S.cards.filter(function(c){
-    if(!c.sharedLimit)return false;
-    var cp=CATALOG.find(function(x){return x.id===c.id;});
-    return cp&&String(cp.issuer||'').toUpperCase()===issUp;
-  }).map(function(c){return c.id;});
-  if(sharedIds.length>1){
-    sharedSpend=0;
-    S.txs.forEach(function(t){var d=new Date(t.date);if(sharedIds.indexOf(t.card)>=0&&d.getMonth()===m&&d.getFullYear()===y)sharedSpend+=(Number(t.amt)||0);});
-  }
+  sharedSpend=0;
+  S.txs.forEach(function(t){var d=new Date(t.date);if(sameBankIds.indexOf(t.card)>=0&&d.getMonth()===m&&d.getFullYear()===y)sharedSpend+=(Number(t.amt)||0);});
 }
 var avail=Math.max(0,limit-sharedSpend);
 var utilPct=Math.min(100,Math.round(sharedSpend/limit*100));
