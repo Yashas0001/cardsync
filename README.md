@@ -7,13 +7,16 @@ CardSync is a 100% offline-first Indian credit card spend tracker, reward optimi
 
 ## What's New
 
-- **CRED-Style Vault Deck Animations:** Swipe left on any card to slide it cleanly off and reveal a solid 2×3 Quick-Actions tray (**Log spend**, **Details**, **Edit**, **Rewards**, **Activity**, **Next card**), plus spring promotion and specular sheen when cycling cards.
-- **Authentic Card Artwork & Network Marks:** Updated **PhonePe SBI Card SELECT Black** skin with the hollow neon ribbon `पे` mark and silver EMV chip, alongside authentic **RuPay**, **VISA**, **Mastercard**, **AMEX**, and **Diners Club** logos across Vault and Explore cards.
+- **863+ Indian Credit Cards with HD Artwork:** Expanded offline catalog covering major and co-branded Indian issuers with high-resolution WebP card faces, custom vector skins (**SBI Cashback**, **PhonePe SBI Card SELECT Black**), and authentic **RuPay**, **VISA**, **Mastercard**, **AMEX**, and **Diners Club** logos.
+- **Airport Lounge, Benefits & Perks Directory:** Detailed lounge access quotas, forex markups, fee waivers, and perks for **785+ cards**, surfaced cleanly inside Card Details and Vault quick-actions.
+- **Interactive Vault Stack & Pull-Down Pile:** Swipe right for a smooth FIFO tuck-behind cycle, swipe left for a solid deduplicated Quick-Actions tray (**Lounge**, **Compare**, **Pin First**, **Edit**, **Rewards**, **Activity**), or pull down to spread all cards into a scrub-to-peek, tap-to-open pile.
+- **Dynamic Card-Skin-Matched Sheets:** Card Details modals automatically adapt their background gradient and accents to match the selected card's skin across dark and light modes.
+- **Authoritative Network Restrictions:** Locks single-network cards to their issued network while enabling dropdown selection for **170 multi-network cards**.
+- **Smart Shared Credit Limit Pooling:** Automatically displays the **Shared [Bank] limit** toggle only when you hold **2 or more cards** from the same issuer, pooling limits once across Home, Dashboard, and alerts.
+- **Persistent Partial & Full Refund History:** Redesigned Edit Transaction and Refund sheets preserve original amounts, refund deltas, and a vertical edit timeline alongside a dedicated **Full Refunds Archive**.
 - **5 Calibrated Themes (OLED, White & Catppuccin):** True pixel-off **OLED** (`#000000`) and crisp **White**, paired with **Catppuccin Mocha**, **Frappé**, and **Latte** — all WCAG AA verified (`≥ 4.5:1`).
-- **Shared Credit Limit Pooling:** Toggle **Shared [Bank] limit** on any card to automatically pool same-issuer limits across the Home hero, Monthly Dashboard, and utilization alerts.
-- **Half-Screen In-App Camera & PDF Bill Reader:** Capture receipts directly inside a smooth bottom camera sheet or read password-protected PDF statements completely offline.
-- **Native Excel 3D BI Export:** Exports formula-driven `.xlsx` workbooks with AutoFilter and embedded 3D charts.
-- **Hardened Security:** Offline-only WebView lock, strict MIME/bitmap/PDF bounds, bounded JSON state validation, prototype-pollution protection, XSS escaping, and XLSX formula neutralization.
+- **Interactive Live Demo:** Opens pre-loaded with sample cards, monthly spends, a partial refund, and an archived full refund so you can explore every screen right in the browser (changes stay local to your browser).
+- **Minimal 3D Save Confirmation & Hardened Security:** Offline-only WebView lock (`connect-src 'none'`), strict MIME & magic-byte upload validation, double-extension sanitization, bounded JSON validation, prototype-pollution protection, XSS escaping, and XLSX formula neutralization.
 
 ## Download & Install (Android)
 
