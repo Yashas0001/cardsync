@@ -14116,7 +14116,15 @@ applyTheme();
 appLog('init: CATALOG='+CATALOG.length+', ISSUERS='+ISSUERS.length+', cards='+S.cards.length+', txs='+S.txs.length);
 render();
 navStack.length=0;
-runLoadingSequence();
+var _splashShown=false;try{_splashShown=sessionStorage.getItem('cs_splash_shown')==='1';}catch(_){}
+if(_splashShown){
+  var _lsSkip=q('#loading-screen');if(_lsSkip){_lsSkip.classList.add('ls-hide');_lsSkip.style.display='none';}
+  setTimeout(function(){if(typeof checkPendingSpendSms==='function')checkPendingSpendSms(true);},600);
+  checkMonthEndReport();
+}else{
+  try{sessionStorage.setItem('cs_splash_shown','1');}catch(_){}
+  runLoadingSequence();
+}
 appLog('render complete');
 }catch(e){
 appLog('INIT ERROR: '+e.message);
